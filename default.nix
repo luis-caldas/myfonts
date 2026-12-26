@@ -1,4 +1,4 @@
-{ pkgs
+{ pkgs ? import <nixpkgs> {}
 , lowercase ? false
 , slashedZero ? true
 , normalColon ? true
