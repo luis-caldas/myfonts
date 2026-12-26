@@ -16,12 +16,18 @@ jobs:
           nix_path: nixpkgs=channel:nixos-26.11
 
       - name: Build Fonts
-        run: nix-build
+        run: |
+          nix-build
+          echo "RELEASE_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
 
       - name: Release Files
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: fonts-${{ github.run_number }}-${{ github.run_attempt }}
+          tag_name: Fonts ${{ env.RELEASE_DATE }}
           make_latest: true
           fail_on_unmatched_files: true
           files: result/share/fonts/truetype/*.ttf
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: result/share/fonts/truetype
