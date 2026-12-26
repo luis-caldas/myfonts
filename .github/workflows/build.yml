@@ -32,3 +32,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: result/share/fonts/truetype
+
+      - uses: actions/deploy-pages@v4
